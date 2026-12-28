@@ -6,6 +6,13 @@ from rich.markup import RE_TAGS, Tag, _parse, escape, render
 from rich.text import Span, Text
 
 
+def test_render_emoji_variant_with_markup():
+    plain = render(":warning:", emoji_variant="emoji").plain
+    tagged = render("[bold]:warning:[/bold]", emoji_variant="emoji").plain
+    assert plain == tagged
+    assert "\ufe0f" in tagged
+
+
 def test_re_no_match():
     assert RE_TAGS.match("[True]") == None
     assert RE_TAGS.match("[False]") == None
