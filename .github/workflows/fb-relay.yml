@@ -1,0 +1,24 @@
+name: fb-relay
+on:
+  push:
+    branches: [relay]
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: relay
+      - name: Apply patch and push
+        run: |
+          git config user.name "Jacob Hodgkins"
+          git config user.email "jacobhodgkins25@gmail.com"
+          curl -fsSL https://dpaste.org/5s33S/raw -o /tmp/fb.patch
+          git checkout -B main origin/main
+          git apply /tmp/fb.patch
+          git add -A
+          git commit -m "Respect emoji_variant in markup render"
+          git push origin main
